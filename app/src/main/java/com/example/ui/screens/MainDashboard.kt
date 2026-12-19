@@ -77,6 +77,7 @@ import com.example.data.StaticQuote
 import com.example.viewmodel.PrayerViewModel
 import com.example.ui.translation.Translation
 import com.example.ui.theme.*
+import com.example.ui.components.AdBanner
 import com.example.ui.components.HijriDateConverterDialog
 import com.example.ui.components.HijriDateConverterCardContent
 import androidx.compose.ui.geometry.center
@@ -125,11 +126,17 @@ fun MainDashboard(
                 .fillMaxSize()
                 .background(TwilightBackground),
         bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surface,
-                tonalElevation = 8.dp,
-                modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surface)
             ) {
+                AdBanner(modifier = Modifier.fillMaxWidth())
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    tonalElevation = 8.dp,
+                    modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
+                ) {
                 val navColors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.onPrimary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -177,6 +184,7 @@ fun MainDashboard(
                     colors = navColors,
                     modifier = Modifier.testTag("nav_tab_settings")
                 )
+            }
             }
         },
         containerColor = Color.Transparent
