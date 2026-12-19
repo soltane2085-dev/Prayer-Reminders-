@@ -5,9 +5,10 @@ object Translation {
         "AR" to mapOf(
             // Tabs
             "tab_times" to "المواقيت",
-            "tab_quran" to "القرآن والأذكار",
+            "tab_quran" to "القرآن",
             "tab_qibla" to "القبلة",
-            "tab_reflections" to "أحاديث وحكم",
+            "tab_azkar" to "الأذكار",
+            "tab_reflections" to "الأذكار",
             "tab_configure" to "الإعدادات",
 
             // Prayer names
@@ -204,9 +205,10 @@ object Translation {
         "EN" to mapOf(
             // Tabs
             "tab_times" to "Prayer Times",
-            "tab_quran" to "Quran & Azkar",
+            "tab_quran" to "Quran",
             "tab_qibla" to "Qibla",
-            "tab_reflections" to "Reflections",
+            "tab_azkar" to "Azkar",
+            "tab_reflections" to "Azkar",
             "tab_configure" to "Configure",
 
             // Prayer names
@@ -403,9 +405,10 @@ object Translation {
         "FR" to mapOf(
             // Tabs
             "tab_times" to "Horaires de Prière",
-            "tab_quran" to "Coran & Azkar",
+            "tab_quran" to "Coran",
             "tab_qibla" to "Qibla",
-            "tab_reflections" to "Réflexions",
+            "tab_azkar" to "Azkar",
+            "tab_reflections" to "Azkar",
             "tab_configure" to "Paramètres",
 
             // Prayer names

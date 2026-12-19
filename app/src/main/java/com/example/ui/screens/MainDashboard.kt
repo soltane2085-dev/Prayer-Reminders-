@@ -126,78 +126,55 @@ fun MainDashboard(
                 .background(TwilightBackground),
         bottomBar = {
             NavigationBar(
-                containerColor = TwilightBackground,
+                containerColor = MaterialTheme.colorScheme.surface,
                 tonalElevation = 8.dp,
                 modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
             ) {
+                val navColors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                    indicatorColor = MaterialTheme.colorScheme.primary,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 NavigationBarItem(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
-                    icon = { Icon(Icons.Default.AccessTime, contentDescription = "Pray List") },
-                    label = { Text(t("tab_times"), fontWeight = FontWeight.Medium) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = TwilightBackground,
-                        selectedTextColor = GoldenSun,
-                        indicatorColor = GoldenSun,
-                        unselectedIconColor = CelestialGrey,
-                        unselectedTextColor = CelestialGrey
-                    ),
+                    icon = { Icon(Icons.Default.AccessTime, contentDescription = "Prayer Times") },
+                    label = { Text(t("tab_times"), fontWeight = FontWeight.Medium, maxLines = 1) },
+                    colors = navColors,
                     modifier = Modifier.testTag("nav_tab_times")
                 )
                 NavigationBarItem(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
-                    icon = { Icon(Icons.Default.Book, contentDescription = "Quran and Azkar") },
-                    label = { Text(t("tab_quran"), fontWeight = FontWeight.Medium) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = TwilightBackground,
-                        selectedTextColor = GoldenSun,
-                        indicatorColor = GoldenSun,
-                        unselectedIconColor = CelestialGrey,
-                        unselectedTextColor = CelestialGrey
-                    ),
-                    modifier = Modifier.testTag("nav_tab_quran_azkar")
+                    icon = { Icon(Icons.Default.MenuBook, contentDescription = "Noble Quran") },
+                    label = { Text(t("tab_quran"), fontWeight = FontWeight.Medium, maxLines = 1) },
+                    colors = navColors,
+                    modifier = Modifier.testTag("nav_tab_quran")
                 )
                 NavigationBarItem(
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
                     icon = { Icon(Icons.Default.Explore, contentDescription = "Qibla Compass") },
-                    label = { Text(t("tab_qibla"), fontWeight = FontWeight.Medium) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = TwilightBackground,
-                        selectedTextColor = GoldenSun,
-                        indicatorColor = GoldenSun,
-                        unselectedIconColor = CelestialGrey,
-                        unselectedTextColor = CelestialGrey
-                    ),
+                    label = { Text(t("tab_qibla"), fontWeight = FontWeight.Medium, maxLines = 1) },
+                    colors = navColors,
                     modifier = Modifier.testTag("nav_tab_qibla")
                 )
                 NavigationBarItem(
                     selected = selectedTab == 3,
                     onClick = { selectedTab = 3 },
-                    icon = { Icon(Icons.Default.AutoAwesome, contentDescription = "Daily Reflections") },
-                    label = { Text(t("tab_reflections"), fontWeight = FontWeight.Medium) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = TwilightBackground,
-                        selectedTextColor = GoldenSun,
-                        indicatorColor = GoldenSun,
-                        unselectedIconColor = CelestialGrey,
-                        unselectedTextColor = CelestialGrey
-                    ),
-                    modifier = Modifier.testTag("nav_tab_quotes")
+                    icon = { Icon(Icons.Default.VolunteerActivism, contentDescription = "Azkar") },
+                    label = { Text(t("tab_azkar"), fontWeight = FontWeight.Medium, maxLines = 1) },
+                    colors = navColors,
+                    modifier = Modifier.testTag("nav_tab_azkar")
                 )
                 NavigationBarItem(
                     selected = selectedTab == 4,
                     onClick = { selectedTab = 4 },
-                    icon = { Icon(Icons.Default.Settings, contentDescription = "Settings Parameters") },
-                    label = { Text(t("tab_configure"), fontWeight = FontWeight.Medium) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = TwilightBackground,
-                        selectedTextColor = GoldenSun,
-                        indicatorColor = GoldenSun,
-                        unselectedIconColor = CelestialGrey,
-                        unselectedTextColor = CelestialGrey
-                    ),
+                    icon = { Icon(Icons.Default.Settings, contentDescription = "Settings") },
+                    label = { Text(t("tab_configure"), fontWeight = FontWeight.Medium, maxLines = 1) },
+                    colors = navColors,
                     modifier = Modifier.testTag("nav_tab_settings")
                 )
             }
@@ -227,9 +204,9 @@ fun MainDashboard(
             Box(modifier = Modifier.padding(innerPadding)) {
                 when (selectedTab) {
                     0 -> TimesTab(viewModel = viewModel, context = context)
-                    1 -> QuranAzkarTab(viewModel = viewModel, context = context)
+                    1 -> QuranTab(viewModel = viewModel, context = context)
                     2 -> QiblaCompassScreen(viewModel = viewModel, context = context)
-                    3 -> ReflectionsTab(viewModel = viewModel, context = context)
+                    3 -> AzkarTab(viewModel = viewModel, context = context)
                     4 -> ConfigureTab(viewModel = viewModel, context = context)
                 }
             }
